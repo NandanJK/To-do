@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ledger — a to-do list</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page">
+
+  <header class="masthead">
+    <div class="masthead-top">
+      <h1 class="wordmark">Ledger</h1>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle light / dark">
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><g stroke-linecap="round"><line x1="12" y1="1.5" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="4.6" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.4" y2="4.6"/></g></svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.8A8.5 8.5 0 1 1 9.2 3.5a7 7 0 0 0 11.3 11.3z"/></svg>
+      </button>
+    </div>
+    <p class="dateline"><span id="todayDate"></span> · entries kept, one line at a time</p>
+  </header>
+
+  <section class="entry-form" aria-label="Add a new entry">
+    <form id="taskForm" autocomplete="off">
+      <div class="field-row">
+        <span class="field-index" aria-hidden="true">＋</span>
+        <input
+          id="taskInput"
+          type="text"
+          name="task"
+          placeholder="Write today's entry…"
+          maxlength="140"
+          aria-label="New task description"
+          required
+        >
+      </div>
+      <div class="field-row field-row-meta">
+        <label class="meta-control">
+          <span class="meta-label">Priority</span>
+          <select id="prioritySelect" aria-label="Priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </label>
+        <label class="meta-control">
+          <span class="meta-label">Due</span>
+          <input id="dueInput" type="date" aria-label="Due date">
+        </label>
+        <button type="submit" class="btn-add">
+          <span>Add entry</span>
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <nav class="ledger-tabs" aria-label="Filter entries">
+    <button class="tab is-active" data-filter="all" type="button">All</button>
+    <button class="tab" data-filter="active" type="button">Open</button>
+    <button class="tab" data-filter="completed" type="button">Closed</button>
+    <div class="tab-status" id="taskCounter" role="status" aria-live="polite">0 open</div>
+  </nav>
+
+  <main>
+    <ul id="taskList" class="ledger" aria-label="Task entries"></ul>
+
+    <div id="emptyState" class="empty-state" hidden>
+      <p class="empty-title">The page is blank.</p>
+      <p class="empty-sub">Nothing logged yet — write your first entry above.</p>
+    </div>
+  </main>
+
+  <footer class="ledger-footer">
+    <button id="clearCompleted" class="link-btn" type="button">Clear closed entries</button>
+    <span class="footer-hint">Double-click a line to edit it · drag ⠿ to reorder</span>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
